@@ -1,0 +1,1 @@
+# Hand Gesture Segmentation Using Liquid Neural Networks (LNN)
