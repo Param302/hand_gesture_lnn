@@ -1,7 +1,7 @@
 [project]
 name = "Hand Gesture Segmentation Using Liquid Neural Networks (LNN)"
 version = "0.1.0"
-description = "Hand Gesture Segmentation Using Liquid Neural Networks (LNN)"
+description = "Replica of the hand gesture segmentation using Liquid Neural Networks as described in the paper 'Liquid Time-Constant Networks' by Hasani et al."
 readme = "README.md"
 requires-python = "==3.10.16"
 dependencies = []
