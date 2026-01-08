@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 
-from models import ltc, lstm
+from models import ltc, lstm, ncp
 from preprocess_data import load_gesture_data, create_dataloader
 
 
@@ -67,7 +67,7 @@ if __name__ == "__main__":
         level=logging.INFO,
         format='%(asctime)s - %(levelname)s - %(message)s',
         handlers=[
-            logging.FileHandler('logs/lnn_training.log'),
+            logging.FileHandler('logs/ncp_training.log'),
             logging.StreamHandler()
         ]
     )
@@ -95,10 +95,16 @@ if __name__ == "__main__":
     #             num_epochs=epochs, learning_rate=learning_rate, device=device)
 
     # Train LTC Model
-    lnn = ltc.LTCModel(input_size, hidden_size, output_size)
-    logging.info("Training LTC Model")
-    train_model(lnn, train_loader, val_loader, num_epochs=epochs, learning_rate=learning_rate, device=device)
+    # my_lnn = ltc.LTCModel(input_size, hidden_size, output_size)
+    # logging.info("Training LTC Model")
+    # train_model(my_lnn, train_loader, val_loader, num_epochs=epochs, learning_rate=learning_rate, device=device)
+    
+    # Train NCP Model
+    ncp_model = ncp.NCPSModel(input_size, hidden_size, output_size)
+    logging.info("Training NCP Model")
+    train_model(ncp_model, train_loader, val_loader, num_epochs=epochs, learning_rate=learning_rate, device=device)
     
     # save the trained model
     # torch.save(lstm_model.state_dict(), 'models/checkpoints/lstm/lstm_epoch_100.pth')
-    torch.save(lnn.state_dict(), 'models/checkpoints/lnn/ltc_epoch_100.pth')
+    # torch.save(my_lnn.state_dict(), 'models/checkpoints/lnn/ltc_epoch_100.pth')
+    torch.save(ncp_model.state_dict(), 'models/checkpoints/ncp/ncp_epoch_100.pth')

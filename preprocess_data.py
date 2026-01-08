@@ -105,4 +105,7 @@ if __name__ == "__main__":
     for batch_X, batch_y, batch_t in train_loader:
         print(
             f"Batch X shape: {batch_X.shape}, Batch y shape: {batch_y.shape}, Batch t shape: {batch_t.shape}")
+        print(f"Batch X sample: {batch_X[0]}")
+        print(f"Batch y sample: {batch_y[0]}")
+        print(f"Batch t sample: {batch_t[0]}")
         break  # just show the first batch
