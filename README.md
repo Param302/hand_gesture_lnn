@@ -27,11 +27,11 @@
 
 ### Performance at Epoch 100
 
-| Model | Train Acc | Val Acc | Train Loss | Val Loss | Generalization Gap |
-|-------|-----------|---------|------------|----------|-------------------|
-| **LSTM** (Baseline) | 88.96% | 54.01% | 0.366 | 2.464 | **34.95%** ⚠️ |
-| **LTC** (Ours) | 77.95% | **54.64%** | 0.602 | **1.490** | **23.31%** ✅ |
-| **NCP** (Sparse) | 82.15% | 43.75% | 0.530 | 2.002 | **38.40%** ⚠️ |
+| Model               | Train Acc | Val Acc    | Train Loss | Val Loss  | Generalization Gap |
+| ------------------- | --------- | ---------- | ---------- | --------- | ------------------ |
+| **LSTM** (Baseline) | 88.96%    | 54.01%     | 0.366      | 2.464     | **34.95%** ⚠️       |
+| **LTC** (Ours)      | 77.95%    | **54.64%** | 0.602      | **1.490** | **23.31%** ✅       |
+| **NCP** (Sparse)    | 82.15%    | 43.75%     | 0.530      | 2.002     | **38.40%** ⚠️       |
 
 ### Training Dynamics
 
@@ -71,7 +71,7 @@ Where:
 - `τ`: Learned time constants per neuron
 - `h_∞`: Target equilibrium state
 
-**Advantage**: The model learns **causality** and **temporal smoothness** inherently. This prevents wild oscillations and forces physically plausible state transitions—critical for robotics/medical time-series.
+**Advantage**: The model learns **causality** and **temporal smoothness** inherently. This prevents wild oscillations and forces physically plausible state transitions-critical for robotics/medical time-series.
 
 **In This Experiment**: While the gesture data has uniform timesteps (`dt=1.0`), the ODE formulation still enforces smooth dynamics, acting as a regularizer that prevents overfitting to high-frequency noise.
 
@@ -91,11 +91,11 @@ Where:
 
 ### 2. Model Architectures
 
-| Model | Implementation | Parameters | Key Feature |
-|-------|---------------|------------|-------------|
-| LSTM | PyTorch `nn.LSTM` | ~50K | Vanilla recurrence |
-| LTC | Custom (Hasani et al.) | ~45K | ODE-based cell with time constants |
-| NCP | `ncps` library | ~40K | Sparse wiring (AutoNCP topology) |
+| Model | Implementation         | Parameters | Key Feature                        |
+| ----- | ---------------------- | ---------- | ---------------------------------- |
+| LSTM  | PyTorch `nn.LSTM`      | ~50K       | Vanilla recurrence                 |
+| LTC   | Custom (Hasani et al.) | ~45K       | ODE-based cell with time constants |
+| NCP   | `ncps` library         | ~40K       | Sparse wiring (AutoNCP topology)   |
 
 **Shared Config**:
 - Hidden size: 64 neurons
@@ -203,33 +203,13 @@ Contains implementations of all experiments from the original paper, including:
 3. **Sparse networks need care**: NCP requires lower learning rates (~0.001)
 4. **Validation metrics > Training metrics**: LTC's lower train acc but stable val loss indicates true generalization
 
-## 🔮 Future Work
-
-- [ ] Hyperparameter tuning for NCP (lr=0.001, adaptive scheduling)
-- [ ] Test on non-uniform timesteps (variable sensor sampling rates)
-- [ ] Ablation study: Remove `dt` from LTC to quantify time-awareness impact
-- [ ] Deploy on edge hardware (Raspberry Pi gesture recognition)
-
 ## 📧 Contact
 
-**Author**: Param Thakkar  
+**Author**: Parampreet Singh  
 **Email**: [connectwithparam.30@gmail.com](mailto:connectwithparam.30@gmail.com)  
 **GitHub**: [@Param302](https://github.com/Param302)
 
 ---
-
-## 📜 Citation
-
-If you use this code in your research, please cite the original LTC paper:
-
-```bibtex
-@article{hasani2020liquid,
-  title={Liquid time-constant networks},
-  author={Hasani, Ramin and Lechner, Mathias and Amini, Alexander and Rus, Daniela and Grosu, Radu},
-  journal={arXiv preprint arXiv:2006.04439},
-  year={2020}
-}
-```
 
 ## 📄 License
 
@@ -237,4 +217,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-*"In time-series, time is not just an index—it's information."* 🕰️
+*"In time-series, time is not just an index-it's information."* 🕰️
