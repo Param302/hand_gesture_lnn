@@ -205,9 +205,9 @@ Contains implementations of all experiments from the original paper, including:
 
 ## 📧 Contact
 
-**Author**: Parampreet Singh  
-**Email**: [connectwithparam.30@gmail.com](mailto:connectwithparam.30@gmail.com)  
-**GitHub**: [@Param302](https://github.com/Param302)
+**Author**: [Parampreet Singh](https://github.com/Param302)
+**Co-Author**: [Taranpreet Singh](https://github.com/taranpreetsinghsaggu)
+**Email**: [connectwithparam.30@gmail.com](mailto:connectwithparam.30@gmail.com)
 
 ---
 
